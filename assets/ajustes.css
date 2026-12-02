@@ -1,0 +1,138 @@
+/**
+ * Ajustes propios sobre la plantilla compilada.
+ * Se carga después de index-*.css para poder sobrescribir.
+ */
+
+/* ---------- Hero ----------
+ * La plantilla usa mix-blend-mode: difference en el nombre; sobre el fondo vino
+ * eso lo volvía verde menta. Se muestra en lavanda tal cual.
+ */
+h1.mix-blend-difference {
+  mix-blend-mode: normal;
+}
+
+/* Tamaño de las letras de la animación de entrada ("Montserrat ▢ UX/UI"),
+ * para que la línea completa quepa y el recuadro quede pequeño y centrado */
+.hl.hl {
+  --hl-size: 7.5vw;
+}
+
+@media (max-width: 40rem) {
+  .hl.hl { --hl-size: 9vw; }
+}
+
+/* La plantilla reserva 3.1em por palabra (pensado para un nombre corto) y recortaba "Montserrat" */
+.hl .hl__start,
+.hl .hl__end {
+  width: auto;
+}
+
+/* Al terminar la animación de entrada (clase .hl--done que agrega assets/proyectos.js):
+ * la imagen ocupa todo el alto de la sección aunque la ventana cambie de tamaño,
+ * y la sección usa el degradado vino para que nunca quede una franja lavanda abajo.
+ * Durante la animación se respeta el recuadro pequeño centrado de la plantilla. */
+.hl.hl--done {
+  background: linear-gradient(160deg, #84133d 0%, #4a1230 55%, #1c0c1a 100%);
+}
+
+.hl.hl--done .hl__box-inner {
+  height: max(100svh, 640px) !important;
+}
+
+.hl__growing-wrap {
+  background: linear-gradient(160deg, #84133d 0%, #4a1230 55%, #1c0c1a 100%);
+}
+
+.hl__cover {
+  object-position: 60% top;
+}
+
+/* ---------- Menú en móvil ----------
+ * Con el nombre completo la píldora se partía en dos líneas en pantallas angostas.
+ */
+@media (max-width: 40rem) {
+  header[data-nav] button.font-display {
+    font-size: 1.15rem;
+    white-space: nowrap;
+    padding-inline: 1rem;
+  }
+}
+
+/* ---------- Organizaciones (logotipos) ----------
+ * La plantilla pinta los logos como silueta de un color (.logo-tint).
+ * Aquí se muestran con sus colores originales para que sean legibles;
+ * se conserva la animación de aparición y el zoom en hover de la plantilla.
+ */
+div:has(> div > img.logo-tint) {
+  max-width: 64rem;
+  column-gap: 4rem;
+}
+
+div:has(> img.logo-tint) {
+  height: 4rem;
+}
+
+img.logo-tint {
+  filter: none;
+}
+
+/* ---------- Proyectos (carrusel horizontal 16:10) ----------
+ * Las capturas son de pantalla completa (1440×900), así que el marco
+ * es 16:10 y la imagen/video se muestra completa (contain), sin recortes.
+ */
+.reel-card {
+  width: 84vw;
+}
+
+@media (min-width: 40rem) {
+  .reel-card { width: 64vw; }
+}
+
+@media (min-width: 48rem) {
+  .reel-card { width: 46vw; }
+}
+
+@media (min-width: 64rem) {
+  .reel-card { width: 36vw; }
+}
+
+.reel-frame {
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 1.5rem 3rem -1.75rem oklch(36% .13 6 / .45);
+}
+
+.reel-frame img,
+.reel-frame video {
+  object-fit: contain;
+}
+
+/* Visor ampliado: fondo lavanda en lugar de negro */
+.reel-modal {
+  width: min(94vw, calc(86vh * 1.6));
+  aspect-ratio: 16 / 10;
+  background: var(--cream) !important;
+}
+
+.reel-modal img,
+.reel-modal video {
+  object-fit: contain;
+}
+
+/* ---------- Áreas en las que me desempeño ---------- */
+.areas-grid {
+  gap: 2rem;
+  margin-top: 4.5rem;
+}
+
+.areas-grid > div {
+  padding: 2.5rem 2rem;
+}
+
+.areas-grid h3 {
+  line-height: 1.2;
+}
+
+.areas-grid p {
+  margin-top: 1.25rem;
+  line-height: 1.6;
+}
